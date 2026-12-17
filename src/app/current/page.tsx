@@ -50,17 +50,31 @@ export default function CurrentPage() {
         </article>
 
         <article className="entry">
-          <div className="entry__media entry__media--card" data-reveal>
-            <span className="card-text">Johns Hopkins Software Engineering Club</span>
-          </div>
+          <a className="entry__media shutter" href="https://slopkins.vercel.app/" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" data-reveal>
+            <img src="/img/demo-slopkins.jpg" alt="Slopkins feed: a friend's rated dining hall plate, badge progress, and the best dish at each dining hall right now" width={1440} height={900} />
+          </a>
           <div className="entry__text">
-            <h2 className="display" data-reveal style={delay(1)}>
-              <span aria-hidden="true">*****</span>
-              <span className="sr-only">Stealth project</span>
-            </h2>
+            <h2 className="display" data-reveal style={delay(1)}>Slopkins</h2>
             <p data-reveal style={delay(2)}>
-              Projects under the Johns Hopkins Software Engineering Club, working in stealth.
+              Rate Johns Hopkins dining hall plates, check today&apos;s menus, and see what your friends are eating.
             </p>
+            <a className="button" href="https://slopkins.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal style={delay(3)}>
+              Try Slopkins
+            </a>
+          </div>
+        </article>
+        <article className="entry">
+          <a className="entry__media shutter" href="https://barkoff-jhu.vercel.app/" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" data-reveal>
+            <img src="/img/demo-barkoff.jpg" alt="Bark Off: “Pick your fight”, with pixel-art dogs on Solo and Duel panels" width={1440} height={900} />
+          </a>
+          <div className="entry__text">
+            <h2 className="display" data-reveal style={delay(1)}>Bark Off</h2>
+            <p data-reveal style={delay(2)}>
+              Bark into your mic and get scored on how loud you are and how much you sound like a dog. Play solo or in ranked 1v1 duels.
+            </p>
+            <a className="button" href="https://barkoff-jhu.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal style={delay(3)}>
+              Play Bark Off
+            </a>
           </div>
         </article>
       </main>

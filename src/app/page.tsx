@@ -118,7 +118,27 @@ const img = {
   jhu: { src: "/img/jhu-campus.jpg", alt: "Aerial view of Johns Hopkins' Homewood campus: the brick quad, its cupolas and the library steps", width: 1800, height: 1011 },
   smes: { src: "/img/smes-commencement.jpg", alt: "St. Margaret's commencement on the lawn before the Darcy Rice Center for the Arts, graduates in white", width: 1800, height: 1200 },
   clone: { src: "/img/demo-clonebinator.jpg", alt: "Y Clonebinator: “Someone already built your idea”, with a box to describe a startup idea", width: 1440, height: 900 },
+  slopkins: { src: "/img/demo-slopkins.jpg", alt: "Slopkins feed: a friend's rated dining hall plate, badge progress, and the best dish at each dining hall right now", width: 1440, height: 900 },
+  barkoff: { src: "/img/demo-barkoff.jpg", alt: "Bark Off: “Pick your fight”, with pixel-art dogs on Solo and Duel panels", width: 1440, height: 900 },
 }
+
+// this semester's projects, shown beside Y Clonebinator
+const semester: { name: string; href: string; cta: string; blurb: string; picture: Picture }[] = [
+  {
+    name: "Slopkins",
+    href: "https://slopkins.vercel.app/",
+    cta: "Try Slopkins",
+    blurb: "Rate Johns Hopkins dining hall plates, check today's menus, and see what your friends are eating.",
+    picture: img.slopkins,
+  },
+  {
+    name: "Bark Off",
+    href: "https://barkoff-jhu.vercel.app/",
+    cta: "Play Bark Off",
+    blurb: "Bark into your mic and get scored on how loud you are and how much you sound like a dog. Play solo or in ranked 1v1 duels.",
+    picture: img.barkoff,
+  },
+]
 
 function PictureView({ picture, lazy = true }: { picture: Picture; lazy?: boolean }) {
   if ("card" in picture) return <span className="card-text">{picture.card}</span>
@@ -129,6 +149,8 @@ function PictureView({ picture, lazy = true }: { picture: Picture; lazy?: boolea
 // the globe of the work: every picture of it, each shown a few times around the sphere
 const globe: Picture[] = [
   img.clone,
+  img.slopkins,
+  img.barkoff,
   img.eprTop,
   img.torii,
   img.eprSection,
@@ -291,20 +313,21 @@ export default function Home() {
               </a>
             </div>
           </article>
-          <div className="table now__table">
-            <article className="table__row" {...hover({ card: "Johns Hopkins Software Engineering Club" })}>
-              <span className="table__cell table__when">Stealth</span>
-              <h3 className="table__cell table__name">
-                <span aria-hidden="true">*****</span>
-                <span className="sr-only">Stealth project</span>
-              </h3>
-              <span className="table__cell table__kind">Johns Hopkins Software Engineering Club</span>
-              <div className="table__cell table__note">
-                <p>Working in stealth.</p>
-                <Link href="/current">More on what I&apos;m building →</Link>
+          {semester.map((p) => (
+            <article key={p.name} className="feature">
+              <a className="feature__shot" href={p.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                <PictureView picture={p.picture} />
+              </a>
+              <div className="feature__text">
+                <p className="feature__tag">Fall ’26</p>
+                <h3>{p.name}</h3>
+                <p>{p.blurb}</p>
+                <a className="pill" href={p.href} target="_blank" rel="noopener noreferrer">
+                  {p.cta}
+                </a>
               </div>
             </article>
-          </div>
+          ))}
         </section>
 
 
